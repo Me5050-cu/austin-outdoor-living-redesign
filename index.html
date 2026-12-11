@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://austinoutdoorliving.com https://i.ytimg.com; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="assets/compliance.css">
+<script src="assets/compliance.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Austin Outdoor Living Group</title>
@@ -9,9 +13,7 @@
 <!-- Redesign concept v2 for austinoutdoorliving.com.
      Facts, photos, videos and reviews come from the live site. Photos hotlink to its uploads folder; videos are its YouTube before & after clips.
      Drop a clip at media/hero.mp4 (e.g. a Higgsfield animation of a real project photo) and the hero plays it automatically. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE  a family-run Hill Country builder talking to a neighbour: warm, plain, proud of the work
    IDEA   a walk through finished backyards at dusk, the photos doing the talking
@@ -92,7 +94,7 @@ p{margin:0}
 .say .wrap{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:40px}
 .say .k{font-size:15px;color:var(--soft);padding-top:12px;border-top:1px solid var(--ink)}
 .say p.big{font:400 clamp(28px,3.4vw,48px)/1.2 Fraunces,serif;letter-spacing:-.015em}
-.say p.big span{opacity:.18;transition:opacity .3s}
+.say p.big span{opacity:.6;transition:opacity .3s}
 .say p.big span.lit{opacity:1}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
 .facts b{display:block;font:500 clamp(34px,3.6vw,52px)/1 Fraunces,serif;color:var(--green)}
@@ -109,7 +111,7 @@ p{margin:0}
 .stage .ph img{transform:scale(1.08);transition:transform 6s ease-out}
 .stage .ph.on img{transform:scale(1)}
 .stage .count{position:absolute;left:20px;bottom:18px;z-index:2;font:500 15px Inter,sans-serif;background:rgba(10,18,13,.6);padding:6px 12px;border-radius:999px}
-.svc{min-height:72svh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;border-top:1px solid rgba(255,255,255,.16);opacity:.38;transition:opacity .5s}
+.svc{min-height:72svh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;border-top:1px solid rgba(255,255,255,.16);opacity:.95;transition:opacity .5s}
 .svc.on{opacity:1}
 .svc p{color:#c8d6cc;margin:14px 0 18px;max-width:34em}
 .svc a{color:var(--gold);font-weight:600;text-decoration:none}
@@ -187,6 +189,7 @@ dialog .yt{position:absolute;bottom:-40px;left:0;color:#fff;font-size:15px}
 .info a{text-decoration:none;font-weight:600}
 form.card{background:var(--stone);color:var(--ink);border-radius:8px;padding:clamp(22px,3vw,40px)}
 form.card h3{font-size:30px}
+form.card p.consent{font-size:14px;margin:14px 0 0}form.card p.consent a{color:inherit}
 form.card p.n{color:var(--soft);font-size:15px;margin:8px 0 22px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
@@ -241,14 +244,15 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}
 .say p.big span{opacity:1}
 }
 </style>
-<script>document.documentElement.classList.add('js')</script>
+<script src="js/index.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#home">Skip to main content</a>
 
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="Austin Outdoor Living Group, home">
-      <img src="https://austinoutdoorliving.com/wp-content/uploads/2024/11/Austin-Outdoor-Living-logo.png" alt="Austin Outdoor Living Group" onerror="this.remove()"><span>Austin Outdoor Living Group</span>
+      <img src="https://austinoutdoorliving.com/wp-content/uploads/2024/11/Austin-Outdoor-Living-logo.png" alt="Austin Outdoor Living Group" data-hide-broken><span>Austin Outdoor Living Group</span>
     </a>
     <nav class="links" id="links" aria-label="Main">
       <a href="#build">What we build</a>
@@ -264,7 +268,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}
   </div>
 </header>
 
-<main id="home">
+<main id="home" tabindex="-1">
 <div class="heroWrap" id="heroWrap">
 <section class="hero" id="hero">
   <div class="slides" id="slides">
@@ -346,7 +350,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}
     <div class="side">
       <h2 class="rv">How it works</h2>
       <p class="lead rv" style="margin-top:16px">No pressure and no runaround. Here's what working with us actually looks like.</p>
-      <div class="ph wipe"><img src="https://austinoutdoorliving.com/wp-content/uploads/2024/11/AOLS2.webp" alt="Covered patio with a stone fireplace next to a pool" loading="lazy" onerror="this.remove()"></div>
+      <div class="ph wipe"><img src="https://austinoutdoorliving.com/wp-content/uploads/2024/11/AOLS2.webp" alt="Covered patio with a stone fireplace next to a pool" loading="lazy" data-hide-broken></div>
     </div>
     <ol class="steps" id="steps">
       <span class="bar" id="bar" aria-hidden="true"></span>
@@ -382,7 +386,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}
 </section>
 
 <section class="band end" id="contact">
-  <div class="bg ph" id="endBg"><img src="https://austinoutdoorliving.com/wp-content/uploads/2024/11/AOLS7.webp" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div class="bg ph" id="endBg"><img src="https://austinoutdoorliving.com/wp-content/uploads/2024/11/AOLS7.webp" alt="" loading="lazy" data-hide-broken></div>
   <div class="wrap">
     <div id="areas">
       <h2 class="rv">Let's go look at your backyard</h2>
@@ -408,6 +412,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}
         </div>
         <div class="f"><label for="msg">Anything else we should know?</label><textarea id="msg" required placeholder="We'd love shade over the back patio and somewhere to grill."></textarea></div>
         <button class="btn wine" type="submit">Send it over</button>
+        <p class="n consent">By sending this, you agree that Austin Outdoor Living Group may call, text or email you about your project. We won't send you marketing texts or share your number. Msg &amp; data rates may apply; reply STOP to opt out. See our <a href="privacy.html">privacy policy</a>.</p>
       </div>
       <div class="ok" role="status"><b>Got it, thanks.</b> This preview isn't hooked up yet. On the live site this goes straight to the team. In the meantime you can call 512-258-2654.</div>
     </form>
@@ -418,7 +423,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}
 <footer>
   <div class="wrap">
     <div>
-      <img src="https://austinoutdoorliving.com/wp-content/uploads/2024/11/Austin-Outdoor-Living-logo.png" alt="Austin Outdoor Living Group" loading="lazy" onerror="this.remove()">
+      <img src="https://austinoutdoorliving.com/wp-content/uploads/2024/11/Austin-Outdoor-Living-logo.png" alt="Austin Outdoor Living Group" loading="lazy" data-hide-broken>
       <p>Design and construction for outdoor living in Central Texas. Locally owned and operated in Cedar Park.</p>
     </div>
     <div><h4>What we build</h4><ul id="fsvc"></ul></div>
@@ -428,113 +433,11 @@ footer .wrap{grid-template-columns:minmax(0,1fr)}
       <li><a href="tel:+15122582654">512-258-2654</a></li><li><a href="mailto:noelalee@ausolg.com">noelalee@ausolg.com</a></li>
       <li><a href="https://www.facebook.com/austinoutdoorliving/">Facebook</a></li><li><a href="https://www.instagram.com/austin.outdoor.living/">Instagram</a></li><li><a href="https://x.com/austinoutdoorli/">X</a></li></ul></div>
   </div>
-  <div class="legal"><span>&copy; <span id="yr"></span> Austin Outdoor Living Group</span><span><a href="https://austinoutdoorliving.com/privacy-policy/">Privacy policy</a> &nbsp;&middot;&nbsp; <a href="https://austinoutdoorliving.com/terms-conditions/">Terms &amp; conditions</a></span></div>
+  <div class="legal"><span>&copy; <span id="yr"></span> Austin Outdoor Living Group</span><span><a href="privacy.html">Privacy policy</a> &nbsp;&middot;&nbsp; <a href="accessibility.html">Accessibility</a> &nbsp;&middot;&nbsp; <a href="https://austinoutdoorliving.com/terms-conditions/">Terms &amp; conditions</a></span></div>
 </footer>
 
 <div class="callbar"><a class="btn call" href="tel:+15122582654">Call us</a><a class="btn wine" href="#contact">Free design visit</a></div>
 
-<script>
-{
-const U='https://austinoutdoorliving.com/wp-content/uploads/';
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const img=(p,a,lazy=true)=>'<img src="'+U+p+'" alt="'+esc(a)+'"'+(lazy?' loading="lazy"':'')+' onerror="this.remove()">';
-
-/* hero slideshow, or media/hero.mp4 when it exists */
-const HERO=[['2024/11/AOLS1.webp','Stone fireplace and seating area at dusk'],['2024/11/patio_cover-3.webp','Tile-roof pavilion in a landscaped yard'],['2024/11/AOLS7.webp','Lit cedar pergola beside a stone fireplace'],['2024/11/AOLS6.webp','Covered patio with dining set'],['2024/11/AOLS3.webp','Cedar patio cover with dining area']];
-const hero=document.getElementById('hero'),slides=document.getElementById('slides'),dots=document.getElementById('dots');
-slides.insertAdjacentHTML('beforeend',HERO.map((h,i)=>img(h[0],h[1],i>0)).join(''));
-dots.innerHTML=HERO.map((h,i)=>'<button aria-label="Show photo '+(i+1)+'"></button>').join('');
-const sImgs=[...slides.querySelectorAll('img')],sDots=[...dots.children];let cur=0,timer;
-const show=i=>{cur=(i+HERO.length)%HERO.length;sImgs.forEach((m,k)=>m.classList.toggle('on',k===cur));sDots.forEach((d,k)=>d.classList.toggle('on',k===cur))};
-const auto=()=>{clearInterval(timer);if(!RM)timer=setInterval(()=>show(cur+1),6500)};
-sDots.forEach((d,k)=>d.addEventListener('click',()=>{show(k);auto()}));
-show(0);auto();
-const vid=document.getElementById('heroVid');
-/* with a clip in media/hero.mp4 the hero pins and the clip plays as you scroll */
-const heroWrap=document.getElementById('heroWrap');let scrub=false;
-vid.addEventListener('loadeddata',()=>{hero.classList.add('has-video');clearInterval(timer);dots.style.display='none';if(!RM&&vid.duration){scrub=true;vid.pause();heroWrap.classList.add('scrub');onScroll()}});
-if(RM){vid.removeAttribute('autoplay');vid.pause()}
-
-/* services, pinned story */
-const SV=[
-['2024/11/AOLS6.webp','Patio covers','Real shade that ties into your roofline, so it looks like it was always part of the house. Fans, lights and stone columns if you want them.','patio-covers/'],
-['2024/11/AOLS3.webp','Pergolas','Cedar pergolas that take the edge off the afternoon sun and give the yard a center. We size and stain them to match your home.','pergolas/'],
-['2025/01/austin-outdoor-operable-pergola.webp','Operable pergolas','Motorized louvers you open for sun and close when a storm rolls through. The most flexible roof you can put over a patio.','motorized-pergola/'],
-['2023/04/kit3.jpg','Outdoor kitchens','Grill, fridge, storage and counter space where the party actually happens. Built from stone and brick that can handle a Texas summer.','outdoor-kitchens/'],
-['2024/11/AOLS1.webp','Fireplaces &amp; fire pits','The thing everybody ends up gathered around. Stone fireplaces built to suit the rest of the space.','outdoor-fireplaces/'],
-['2025/01/austin-outdoor-screened-porches.webp','Screened porches','Sit outside in June without feeding the mosquitoes. Screened porches that keep the breeze and lose the bugs.','screen-porches/'],
-['2025/01/austin-outdoor-sunroom.webp','Sunrooms','A bright room that works every month of the year, for entertaining or a quiet morning coffee with the view.','sunroom/']];
-const stage=document.getElementById('stage'),count=document.getElementById('count');
-stage.insertAdjacentHTML('beforeend',SV.map((s,i)=>'<div class="ph'+(i===0?' on':'')+'">'+img(s[0],s[1].replace('&amp;','and'),i>0)+'</div>').join(''));
-document.getElementById('svcList').innerHTML=SV.map((s,i)=>'<article class="svc'+(i===0?' on':'')+'" data-i="'+i+'"><div class="ph mob">'+img(s[0],s[1].replace('&amp;','and'))+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p><a href="https://austinoutdoorliving.com/'+s[3]+'">See more '+s[1].toLowerCase()+' &rarr;</a></article>').join('');
-document.getElementById('fsvc').innerHTML=SV.map(s=>'<li><a href="#build">'+s[1]+'</a></li>').join('');
-const stagePh=[...stage.querySelectorAll('.ph')],svcs=[...document.querySelectorAll('.svc')];
-const svcObs=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;svcs.forEach((s,k)=>s.classList.toggle('on',k===i));stagePh.forEach((p,k)=>p.classList.toggle('on',k<=i));count.textContent=(i+1)+' / '+SV.length})},{rootMargin:'-45% 0px -45% 0px'});
-svcs.forEach(s=>svcObs.observe(s));
-
-/* sideways gallery */
-const GAL=[['2024/11/AOLS8.webp','Pavilion over a lily pond','w'],['2024/11/AOLS7.webp','Pergola with string lights and fireplace','w'],['2024/11/austinoutdoorliving2.jpg','Pergola over a stone fireplace','t'],['2024/11/AOLS2.webp','Patio and fireplace by the pool','w'],['2024/11/austinoutdoorliving4.jpg','Two-level deck with lighting','t'],['2025/01/austin-outdoor-sunroom.webp','Sunroom overlooking the hills','t'],['2023/04/kit3.jpg','Outdoor kitchen under a cedar cover','w'],['2024/11/patio_cover-16-980x673.webp','Patio cover on a stone retaining wall','w'],['2024/11/austinoutdoorliving3.jpg','Pergola-covered seating area','t']];
-const rail=document.getElementById('rail');
-rail.innerHTML=GAL.map(g=>'<figure class="ph '+g[2]+'">'+img(g[0],g[1])+'<figcaption>'+esc(g[1])+'</figcaption></figure>').join('');
-const hz=document.querySelector('.hz');
-const sizeHz=()=>{const extra=Math.max(0,rail.scrollWidth-innerWidth);hz.style.height=(innerHeight+extra)+'px';hz.dataset.extra=extra};
-
-/* before & after videos from the live site */
-const VID=[['r_LSxBeiUXU','Porch &amp; patio remodel'],['SdygTe5ws-I','Porch &amp; patio remodel, part two'],['fYOAmOMUEWI','Patio, pergola &amp; outdoor kitchen'],['RDrGL3Qylok','Concrete patio planters makeover'],['iMNnNdDXn9k','Patio cover &amp; outdoor fireplace'],['3kwz66hF3ZE','Pergola with privacy curtains'],['QfpXTfmYG_8','Pergola &amp; stone fence'],['YpOqZy3hP3s','Complete deck remodel'],['fouWeNahizc','Courtyard patio'],['E9IMTceyXPY','New patio, pergola, fire pit &amp; deck']];
-const vg=document.getElementById('vgrid');
-vg.innerHTML=VID.map(v=>'<button class="v rv" data-id="'+v[0]+'"><div class="ph"><img src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></div><span class="t">'+v[1]+'</span></button>').join('');
-const dlg=document.getElementById('dlg'),fr=document.getElementById('fr'),yt=document.getElementById('ytLink');
-vg.addEventListener('click',e=>{const b=e.target.closest('.v');if(!b)return;const id=b.dataset.id;fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Before and after video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';yt.href='https://www.youtube.com/watch?v='+id;if(dlg.showModal)dlg.showModal();else location.href=yt.href});
-const closeD=()=>{dlg.close();fr.innerHTML=''};
-document.getElementById('dlgX').addEventListener('click',closeD);
-dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
-dlg.addEventListener('close',()=>{fr.innerHTML=''});
-
-/* towns */
-const T=['Cedar Park','Austin','Round Rock','Georgetown','Pflugerville','Leander','Liberty Hill','Lago Vista','Lakeway','Marble Falls','Burnet'];
-document.getElementById('towns').innerHTML=T.map((t,i)=>'<li'+(i?'':' class="hq"')+'>'+t+(i?'':', home base')+'</li>').join('');
-
-/* statement: words light up as you read */
-const big=document.getElementById('big');
-big.innerHTML=big.textContent.split(' ').map(w=>'<span>'+esc(w)+'</span>').join(' ');
-const words=[...big.children];
-
-/* reveals */
-const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-document.querySelectorAll('.rv,.wipe').forEach(el=>rvObs.observe(el));
-
-/* scroll-linked motion */
-const topBar=document.getElementById('top'),bar=document.getElementById('bar'),steps=document.getElementById('steps'),endBg=document.getElementById('endBg');
-let ticking=false;
-const onScroll=()=>{
-  ticking=false;const y=scrollY,H=innerHeight;
-  topBar.classList.toggle('solid',y>H*.6||links.classList.contains('open'));
-  if(RM){words.forEach(w=>w.classList.add('lit'));return}
-  if(scrub){const wr=heroWrap.getBoundingClientRect();const k=Math.min(1,Math.max(0,-wr.top/Math.max(1,wr.height-H)));const tt=k*(vid.duration-.05);if(Math.abs(vid.currentTime-tt)>.03)vid.currentTime=tt}
-  else if(y<H*1.2)slides.style.transform='translateY('+(y*.35)+'px) scale('+(1+y/H*.08)+')';
-  const r=big.getBoundingClientRect(),p=Math.min(1,Math.max(0,(H*.85-r.top)/(r.height+H*.35)));
-  const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n));
-  const hr=hz.getBoundingClientRect(),ex=+hz.dataset.extra||0;
-  const t=Math.min(1,Math.max(0,-hr.top/Math.max(1,hr.height-H)));rail.style.transform='translateX('+(-t*ex)+'px)';
-  const sr=steps.getBoundingClientRect(),sp=Math.min(1,Math.max(0,(H*.6-sr.top)/sr.height));bar.style.height=(sp*(sr.height-16))+'px';
-  const er=endBg.parentElement.getBoundingClientRect();if(er.top<H&&er.bottom>0)endBg.style.transform='translateY('+((er.top-H/2)*-.12)+'px)';
-};
-const menu=document.getElementById('menu'),links=document.getElementById('links');
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
-const hzRO=new ResizeObserver(()=>{sizeHz();onScroll()});hzRO.observe(document.body);
-addEventListener('load',()=>{sizeHz();onScroll()});
-sizeHz();onScroll();
-
-/* menu */
-menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o);onScroll()});
-links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false');onScroll()}});
-
-/* form */
-const form=document.getElementById('form');
-form.addEventListener('submit',e=>{e.preventDefault();let bad=null;for(const i of form.querySelectorAll('[required]')){const v=i.value.trim();const ok=v&&(i.type!=='email'||/.+@.+\..+/.test(v));i.style.borderColor=ok?'':'#b3261e';if(!ok&&!bad)bad=i}if(bad){bad.focus();return}form.classList.add('sent')});
-document.getElementById('yr').textContent=new Date().getFullYear();
-}
-</script>
+<script src="js/index2.js"></script>
 </body>
 </html>
